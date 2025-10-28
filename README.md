@@ -280,3 +280,7 @@ Lucas - Coding Challenge für Julian Horstmann
 ## 📄 Lizenz
 
 MIT License
+
+
+<img width="1885" height="935" alt="image" src="https://github.com/user-attachments/assets/bfaecd6e-d737-497e-8d9b-84c0c1792064" />
+
