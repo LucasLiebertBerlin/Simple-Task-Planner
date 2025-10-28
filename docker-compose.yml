@@ -1,0 +1,60 @@
+services:
+  database:
+    image: postgres:15-alpine
+    container_name: task_planner_db
+    environment:
+      POSTGRES_DB: task_planner
+      POSTGRES_USER: symfony
+      POSTGRES_PASSWORD: symfony
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - task_planner_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: task_planner_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      - database
+    environment:
+      DATABASE_URL: postgresql://symfony:symfony@database:5432/task_planner?serverVersion=15&charset=utf8
+    networks:
+      - task_planner_network
+    command: >
+      sh -c "composer install &&
+             php bin/console doctrine:database:create --if-not-exists &&
+             php bin/console doctrine:migrations:migrate --no-interaction &&
+             php -S 0.0.0.0:8000 -t public"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: task_planner_frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - task_planner_network
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    command: npm run dev -- --host
+
+volumes:
+  db_data:
+
+networks:
+  task_planner_network:
+    driver: bridge

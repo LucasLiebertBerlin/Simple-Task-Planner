@@ -1,0 +1,68 @@
+nelmio_api_doc:
+    documentation:
+        info:
+            title: Task Planner API
+            description: REST API for managing tasks
+            version: 1.0.0
+        paths:
+            /tasks:
+                get:
+                    tags:
+                        - Tasks
+                    summary: Get all tasks
+                    responses:
+                        '200':
+                            description: Returns all tasks
+                post:
+                    tags:
+                        - Tasks
+                    summary: Create a new task
+                    requestBody:
+                        required: true
+                        content:
+                            application/json:
+                                schema:
+                                    type: object
+                                    properties:
+                                        title:
+                                            type: string
+                                        description:
+                                            type: string
+                                        dueDate:
+                                            type: string
+                                            format: date-time
+                                        isDone:
+                                            type: boolean
+                    responses:
+                        '201':
+                            description: Task created successfully
+            /tasks/{id}:
+                put:
+                    tags:
+                        - Tasks
+                    summary: Update a task
+                    parameters:
+                        - name: id
+                          in: path
+                          required: true
+                          schema:
+                              type: integer
+                    responses:
+                        '200':
+                            description: Task updated successfully
+                delete:
+                    tags:
+                        - Tasks
+                    summary: Delete a task
+                    parameters:
+                        - name: id
+                          in: path
+                          required: true
+                          schema:
+                              type: integer
+                    responses:
+                        '204':
+                            description: Task deleted successfully
+    areas:
+        path_patterns:
+            - ^/(?!api-docs)
